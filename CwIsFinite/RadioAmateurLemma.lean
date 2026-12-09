@@ -17,6 +17,4 @@ theorem radioAmateurLemma_holds (dfa : DFA MorseSymbol) (qso : List (List MorseS
     intro state
     intro symbol
     intro symbol_in_qso'
-    exact dfa.transition state symbol
     exact dfa.states_complete (dfa.transition state symbol)
-    exact dfa.accepting (dfa.transition state symbol)
