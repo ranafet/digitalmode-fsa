@@ -1,0 +1,3 @@
+import CwIsFinite
+
+set_option checkBinderAnnotations false

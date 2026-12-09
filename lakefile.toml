@@ -1,0 +1,10 @@
+name = "cw_is_finite"
+version = "0.1.0"
+defaultTargets = ["cw_is_finite"]
+
+[[lean_lib]]
+name = "CwIsFinite"
+
+[[lean_exe]]
+name = "cw_is_finite"
+root = "Main"
