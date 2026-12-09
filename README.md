@@ -9,11 +9,15 @@ A small Lean 4 project formalizing deterministic finite automata (DFAs) and prov
 - `IsRegular` expresses that a language of lists is recognized by some DFA.
 - `MorseConversation` describes nonempty sequences of dits and dahs, with single character or word separators between code runs. Leading, trailing, or consecutive separators are rejected.
 - `morseConversationDFA` is a DFA for this language. The theorem `morse_conversations_regular` proves that the language is regular, and `morseConversation_correct` establishes that the DFA accepts exactly the valid conversations.
+- `FT8Tone` represents the eight 3-bit FT8 channel tones. `ft8DFA` checks the 79-symbol frame length and the three standard 7-tone Costas sync blocks; `ft8ExampleFrame_accepted` verifies an example frame. The parser models framing and synchronization, not FT8 payload coding or decoding.
+- `radioAmateurLemma` is generic over the symbol alphabet. `ft8_satisfies_radio_amateur_lemma` instantiates it for the FT8 parser and a one-frame trace; the model does not encode QSO-level message semantics.
 
 ## Project layout
 
 - `CwIsFinite/DFA.lean` — generic DFA structure and execution/acceptance definitions.
 - `CwIsFinite/MorseSymbol.lean` — Morse symbols, the conversation language, its DFA, and correctness/regularity proofs.
+- `CwIsFinite/RadioAmateurLemma.lean` — the alphabet-generic Radio Amateur Lemma.
+- `CwIsFinite/FT8.lean` — the FT8 tone alphabet, frame parser DFA, example frame, and lemma instance.
 - `CwIsFinite.lean` — library root importing the project modules.
 - `Main.lean` — executable root.
 - `lakefile.toml` — Lake library and executable configuration.

@@ -1,15 +1,14 @@
 -- Radio amateur lemma: a digital mode QSO can be parsed with a finite state automaton
 --
 import CwIsFinite.DFA
-import CwIsFinite.MorseSymbol
 
 /-- The radio amateur lemma states that a digital mode QSO can be parsed with a finite state automaton. --/
-def radioAmateurLemma (dfa : DFA MorseSymbol) (qso : List (List MorseSymbol)) : Prop :=
-  ∀ qso' : List MorseSymbol, qso' ∈ qso → ∀ state : dfa.State,
-  ∀ symbol : MorseSymbol, symbol ∈ qso' → dfa.transition state symbol ∈ dfa.states
+def radioAmateurLemma {α : Type} (dfa : DFA α) (qso : List (List α)) : Prop :=
+  ∀ qso' : List α, qso' ∈ qso → ∀ state : dfa.State,
+  ∀ symbol : α, symbol ∈ qso' → dfa.transition state symbol ∈ dfa.states
 
-/-- The radio amateur lemma holds for a finite state automaton and a list of Morse symbols. --/
-theorem radioAmateurLemma_holds (dfa : DFA MorseSymbol) (qso : List (List MorseSymbol)) :
+/-- The radio amateur lemma holds for any DFA over any symbol alphabet and QSO trace. --/
+theorem radioAmateurLemma_holds {α : Type} (dfa : DFA α) (qso : List (List α)) :
   radioAmateurLemma dfa qso :=
   by
     intro qso'

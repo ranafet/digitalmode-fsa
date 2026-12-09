@@ -3,3 +3,4 @@
 import CwIsFinite.DFA
 import CwIsFinite.MorseSymbol
 import CwIsFinite.RadioAmateurLemma
+import CwIsFinite.FT8
