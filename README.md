@@ -1,4 +1,5 @@
-# cw_is_finite
+# Proof for Ran's Lemma
+> Any digital mode QSO can be parsed with a deterministic finite automaton.
 
 A small Lean 4 project formalizing deterministic finite automata (DFAs) and proving that a language of valid Morse-symbol conversations is regular.
 
